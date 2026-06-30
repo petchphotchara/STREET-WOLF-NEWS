@@ -1,0 +1,5 @@
+{
+  "name": "STREET WOLF",
+  "description": "A guest-mode AI market intelligence research assistant with dashboard browsing, ticker or topic search, AI-assisted reports, and honest fallback behavior when live data is unavailable.",
+  "requestFramePermissions": []
+}
