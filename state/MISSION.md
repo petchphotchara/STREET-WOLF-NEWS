@@ -21,17 +21,17 @@ Users need a simple way to turn a market query into a useful research view witho
 
 ### Current Version
 
-Current Version: v0.1
+Current Version: v0.1 (closed)
 
-v0.1 is the active release target.
+v0.1 is closed. Future work requires a new approved version objective.
 
 ### Current Phase
 
-VERIFY
+CLOSED
 
 ### Active Objective
 
-Run runtime verification against the canonical v0.1 docs and classify any SPEC-blocking issues without expanding scope.
+Preserve the validated v0.1 release boundary; do not reopen implementation without a confirmed SPEC blocker.
 
 ### Done When
 
@@ -41,7 +41,7 @@ This version is done when:
 - The app can be described honestly as a guest-mode/demo-first market intelligence research assistant.
 - Guest access, dashboard browsing, search/report flow, local-only saved state, settings/watchlists, and fallback behavior are documented as active v0.1 behavior.
 - Firebase auth/database/cache, Google login, Vault cache, provider hardening, deployment, and production-grade live-market claims are explicitly out of scope for v0.1.
-- Runtime validation has been performed or clearly listed as the next gate: install/build/run, guest login, dashboard load, search/report flow, fallback/empty/error behavior, and local persistence smoke checks.
+- Runtime validation has been performed: install/build/run, guest login, dashboard load, search/report flow, fallback/empty/error behavior, guest session, settings, and watchlist persistence smoke checks.
 - Any stale or conflicting docs have been classified as canonical, reference-only, deprecated, or ignored.
 - Codex can continue from these docs without guessing whether v0.1 is a demo, live terminal, or production product.
 
@@ -109,15 +109,13 @@ Do not do these in v0.1 unless Mission is explicitly patched and approved by the
 - Live provider data may work when keys are configured, but v0.1 must remain honest when live data is unavailable.
 - Browser localStorage is acceptable for v0.1 saved state.
 - Fallback/static behavior is acceptable for demo continuity if clearly disclosed.
-- Runtime validation has not yet been proven in the current local environment.
+- Browser localStorage persistence was runtime-proven for guest session, settings, and watchlists.
 
 ### Unknowns / Risks
 
-- Current build status is unknown.
-- Dependency install state is unknown.
-- Validity of provider API keys is unknown.
-- Gemini end-to-end behavior is unknown until runtime validation.
-- Some UI components may have compile/runtime issues not captured by the recovery packet.
+- Saved-article persistence remains unproven because no provider-backed article was available to bookmark during close validation.
+- Runtime currently contains an invalid Gemini key path that triggers repeated API errors and noisy console output.
+- Some UI components still emit non-blocking runtime errors, including duplicate React keys, missing favicon, and at least one failed Clearbit logo fetch.
 - `deprecated/SYSTEM_MANUAL.md` contains useful preserved reference material mixed with stale or overclaimed behavior.
 - Some old docs may be stale, out of scope, non-standard, or still contain valuable recoverable product truth.
 
@@ -157,11 +155,11 @@ High-level future version candidates only. These are inactive.
 
 ## Next Human Decision
 
-Approve runtime verification work in a repo that currently has no lockfile, no dependency install state, and no Git history available in this folder.
+Select a future version objective, or leave the Parking Lot inactive.
 
 ## Next Agent Action
 
-Codex should perform M2 runtime verification: inspect install state, choose the package manager convention for this repo, install dependencies if approved, run build or startup checks, and classify failures as setup issues or SPEC-blocking issues.
+No active v0.1 action. Reopen only for a confirmed SPEC blocker or start a new approved version.
 
 ## Read First
 

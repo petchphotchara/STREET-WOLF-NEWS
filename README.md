@@ -2,7 +2,7 @@
 
 Street Wolf is a guest-mode AI market intelligence research assistant.
 
-The current v0.1 target is a small, honest research tool: dashboard browse, ticker/topic search, AI-assisted report generation when available, and clear fallback behavior when live data or AI fails.
+v0.1 is closed as a small, honest research tool: dashboard browse, ticker/topic search, AI-assisted report generation when available, and clear fallback behavior when live data or AI fails.
 
 ## Canonical Docs
 
@@ -34,7 +34,9 @@ Prerequisite: Node.js
    optional provider keys through runtime env or `API.env`
 3. Start the app: `npm run dev`
 
-## Notes
+## Release Status
 
-- This repo is currently being recovered and aligned to the canonical docs above.
-- Runtime verification is the next major gate.
+- v0.1 is closed. M2 runtime verification passed; M3 was not opened because no confirmed SPEC blocker was found.
+- Guest session, settings, and watchlist local persistence were verified through a save-and-reload smoke test.
+- Saved-article persistence remains unproven when no provider-backed article is available; this is recorded in `state/VALIDATION_REPORT.md` and is not a v0.1 blocker.
+- Residual Gemini key noise, duplicate React keys, missing favicon, and logo-fetch errors remain non-blocking deferred polish.

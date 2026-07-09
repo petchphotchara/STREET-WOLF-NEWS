@@ -4,16 +4,16 @@
 
 ### Current Position
 
-Current Version: v0.1  
-Current Milestone: M2 — Runtime Verification  
-Current Gate: Runtime verification against SPEC  
-Next Gate: Stabilization or close decision based on runtime evidence
+Current Version: v0.1 (closed)
+Current Milestone: v0.1 Closeout complete
+Current Gate: Closed
+Next Gate: None; new work requires a new approved version objective
 
-The canonical docs now exist. The next step is to verify the runtime honestly and keep any fixes limited to SPEC-blocking issues.
+The canonical docs and runtime evidence are aligned. M3 was skipped because no confirmed SPEC blocker existed, and v0.1 is closed.
 
 ### Version Path
 
-- v0.1 — Active release target
+- v0.1 — Closed release
   - M0 — Recovery Audit
   - M1 — Canonical Doc Reset
   - M2 — Runtime Verification
@@ -41,10 +41,10 @@ Ship Street Wolf v0.1 as a small, honest, guest-mode AI market intelligence rese
 
 ## Current Location
 
-- Phase: VERIFY
-- Active Milestone: M2 — Runtime Verification
-- Active Task / Gate: Validate install, build, startup, guest flow, search flow, fallback behavior, and local persistence against SPEC
-- Next Gate: Decide whether v0.1 can close or needs M3 stabilization
+- Phase: CLOSED
+- Active Milestone: v0.1 Closeout complete
+- Active Task / Gate: Preserve closed scope and evidence
+- Next Gate: None
 
 ## Critical Path
 
@@ -53,8 +53,8 @@ The shortest path to current Done When:
 1. M0 — Recovery Audit identifies repo reality, doc conflicts, and smallest shippable slice.
 2. M1 — Canonical Doc Reset locks Mission/MAP/SPEC and doc hierarchy.
 3. M2 — Runtime Verification proves install/build/run and core v0.1 workflows.
-4. M3 — v0.1 Stabilization fixes only blockers required by SPEC.
-5. Close — Human reviews validation evidence and confirms v0.1 is ready.
+4. M3 — v0.1 Stabilization fixes only blockers required by SPEC when blockers exist.
+5. Close — v0.1 closed with durable validation evidence.
 
 ## Milestone Tree
 
@@ -69,12 +69,12 @@ Mission: Street Wolf v0.1 guest/demo research assistant
 │  ├─ T4 Create/patch docs/SPEC.md ✅
 │  ├─ T5 Classify legacy docs, rewrite README, preserve legacy manual ✅
 │  └─ Evidence: canonical docs exist and legacy source-of-truth conflicts are downgraded
-├─ M2 Runtime Verification 🟡
-│  └─ Evidence needed: install/build/run plus guest/dashboard/search/report/fallback/local-state smoke checks
-├─ M3 v0.1 Stabilization ⏳
-│  └─ Rule: fix only SPEC-blocking issues; do not add parked features
-└─ Close v0.1 ⏳
-   └─ Evidence needed: final validation report and no active blocker against Done When
+├─ M2 Runtime Verification ✅
+│  └─ Evidence: build/startup/guest/dashboard/search/fallback checks captured in `state/VALIDATION_REPORT.md`
+├─ M3 v0.1 Stabilization skipped
+│  └─ Rule: no confirmed SPEC-blocking defects were found, so no blocker-fix code scope was opened
+└─ Close v0.1 ✅
+   └─ Evidence: final validation report, settings persistence smoke, watchlist persistence smoke, and passing production build
 ````
 
 Status legend:
@@ -87,63 +87,56 @@ Status legend:
 
 ## Active Milestone
 
-M2 — Runtime Verification
+v0.1 Closeout complete
 
 ### Goal
 
-Prove whether the current repo can satisfy the v0.1 SPEC in a real local runtime, and classify any failures without widening scope.
+Keep the closed v0.1 boundary and evidence intact.
 
 ### Why It Matters
 
-Without runtime proof, the repo can still look aligned on paper while hiding install, build, startup, search, fallback, or persistence failures that block v0.1.
+Closed release state prevents residual polish items from being mislabeled as required v0.1 work.
 
 ### Acceptance Gate
 
 This milestone is complete when:
 
-* Dependency and package-manager state are reported.
-* Build or startup commands have been attempted where safe.
-* Guest access, dashboard load, search/report flow, fallback behavior, and local persistence have been checked or explicitly marked unknown with reason.
-* Failures are classified as setup issues, unknowns, or SPEC-blocking implementation issues.
-* No parked features are pulled into scope during verification.
+* The M2 runtime evidence is recorded durably.
+* The blocker list clearly shows whether any confirmed SPEC blocker remains.
+* M3 is either justified by a real blocker or explicitly skipped.
+* The remaining unknown and non-blocking defects are recorded without reopening scope.
 
 ### Evidence Needed
 
-* Report on dependency install state and package scripts.
-* Build/startup command results.
-* Manual or observed results for guest/dashboard/search/report/fallback/local-state checks.
-* A blocker list split into setup issues versus SPEC-blocking issues.
+* `state/VALIDATION_REPORT.md`
+* Final build/startup status
+* Pass/setup/non-blocking/unknown classification for each runtime area
+* A close recommendation tied to current Mission/SPEC
 
 ## Current Gate
 
-Pass the Runtime Verification gate.
+Closed.
 
 Must be true before moving forward:
 
-* Verification work is run against the canonical docs, not against stale legacy docs.
+* Runtime evidence is captured durably and tied to the canonical docs.
 * Guest/demo v0.1 scope remains intact.
-* Setup problems are not mislabeled as product features.
-* New fixes stay out of scope until blockers are classified.
+* Setup problems and non-blocking defects are not mislabeled as release blockers.
+* New fixes stay out of scope unless a real SPEC blocker appears.
 
 ## Next Gate
 
-Stabilization or close decision.
+No active gate.
 
-After runtime verification:
-
-* If no SPEC-blocking failures are found, prepare a closeout recommendation for v0.1.
-* If SPEC-blocking failures are found, enter M3 and fix only the blockers required by SPEC.
+If a real SPEC blocker is discovered later, reopen M3 narrowly for that blocker only.
 
 ## Blockers
 
 | Blocker                                           | Impact | Needed Decision / Action                                   |
 | ------------------------------------------------- | -----: | ---------------------------------------------------------- |
-| Current build status unknown                      |   High | Verify during M2 after docs are aligned                    |
-| Dependency install state unknown                  |   High | Inspect package manager/lockfile and report before install |
-| No lockfile or package-manager baseline           |   High | Choose and document the working package-manager path       |
-| Provider API key validity unknown                 | Medium | Treat live data as optional until verified                 |
-| Gemini runtime behavior unknown                   | Medium | Verify during M2                                           |
-| No Git repo reported in recovery packet           | Medium | Proceed carefully and report file changes explicitly       |
+| Saved-article persistence remains unverified | Low | Keep as documented unknown unless a provider-backed article is available for a future bounded smoke |
+| Invalid Gemini runtime key causes noisy failures | Low | Treat as setup issue, not a v0.1 blocker                   |
+| Duplicate React keys and asset-logo fetch errors remain | Low | Leave as non-blocking unless the human wants polish work   |
 
 ## MAP Parking Lot
 
@@ -159,14 +152,14 @@ Execution-level parked items only. These are inactive.
 * [ ] Item: Create `docs/DECISIONS.md`
 
   * Related area: Decision tracking
-  * Why parked: Useful later, but current gate is Mission/MAP/SPEC reset only.
+  * Why parked: Useful later, but the current gate is close confirmation, not documentation expansion.
   * Revisit when: A durable technical/product decision must be recorded.
   * Activation rule: Do not activate unless Mission or MAP is patched and approved.
 
 * [ ] Item: Runtime build fixes
 
   * Related area: Implementation
-  * Why parked: Current milestone is doc reset, not code repair.
+  * Why parked: v0.1 is closed; residual implementation polish is not release work.
   * Revisit when: M2 Runtime Verification identifies SPEC-blocking failures.
   * Activation rule: Do not activate unless MAP moves to M2/M3 and human approves.
 

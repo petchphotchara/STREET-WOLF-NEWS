@@ -366,6 +366,8 @@ Validation:
 
 Minimum proof that this SPEC is satisfied:
 
+Close status (2026-07-10): v0.1 is closed. Build, startup, guest/dashboard/search/fallback flows, guest-session persistence, settings persistence, and watchlist persistence have runtime evidence in `state/VALIDATION_REPORT.md`. Saved-article persistence remains an explicitly documented unknown because no provider-backed article was available to bookmark during the close smoke.
+
 1. Documentation validation
 
    * Confirm `state/MISSION.md`, `state/MAP.md`, and `docs/SPEC.md` exist.
@@ -401,12 +403,9 @@ Minimum proof that this SPEC is satisfied:
 
 ## Open Questions
 
-* Does the current repo build successfully after dependencies are installed?
-* Which package manager should be canonical if no lockfile exists?
-* Are provider keys currently valid in the user’s runtime?
-* Does Gemini work end-to-end in the current runtime?
+* Saved-article persistence has not been manually exercised against a provider-backed article.
 * Which old docs contain valuable recoverable product truth?
-* Does `deprecated/SYSTEM_MANUAL.md` still need a smaller extracted reference summary after runtime verification?
+* Does `deprecated/SYSTEM_MANUAL.md` still need a smaller extracted reference summary after v0.1 closeout?
 
 ## Constraints
 
